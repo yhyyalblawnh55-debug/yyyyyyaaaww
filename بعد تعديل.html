@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving Homes - فندق فاخر للكلاب</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* الوضع العادي (فاتح) */
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* الوضع الليلي (داكن) */
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+        }
+
+        body.dark-mode .feature-card,
+        body.dark-mode .service-card,
+        body.dark-mode .package-card,
+        body.dark-mode .contact-info,
+        body.dark-mode .contact-form,
+        body.dark-mode .service-details {
+            background-color: #2d2d2d;
+            color: #f0f0f0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        body.dark-mode .feature-card h3,
+        body.dark-mode .service-info h3,
+        body.dark-mode .package-card h3,
+        body.dark-mode .contact-info h2,
+        body.dark-mode .contact-form h2 {
+            color: #e67e22;
+        }
+
+        body.dark-mode .service-info p,
+        body.dark-mode .features-list li {
+            color: #ccc;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            background-color: #2c3e50;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+        }
+
+        .logo a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e67e22;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* أزرار التحكم (تكبير الخط والوضع الليلي) */
+        .control-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .font-controls {
+            display: flex;
+            gap: 5px;
+            margin-left: 15px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 0.5rem 0;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #e67e22;
+            border-bottom: 2px solid #e67e22;
+        }
+
+        /* زر القائمة للجوال */
+        .menu-toggle {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 5%;
+        }
+
+        /* عنوان الصفحة */
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+            font-size: 2rem;
+        }
+
+        body.dark-mode .page-title {
+            color: #e67e22;
+        }
+
+        /* أزرار */
+        .btn {
+            display: inline-block;
+            background-color: #e67e22;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: #d35400;
+        }
+
+        .btn-secondary {
+            background-color: #3498db;
+        }
+
+        .btn-secondary:hover {
+            background-color: #2980b9;
+        }
+
+        /* الصفحة الرئيسية - القسم العلوي */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* قسم لماذا اخترنا */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #e67e22;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        /* بطاقات الخدمات */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .service-info {
+            padding: 1.5rem;
+        }
+
+        .service-info h3 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .service-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        /* بطاقات الباقات */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .package-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .package-card.featured {
+            transform: scale(1.05);
+            border: 2px solid #e67e22;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .package-badge {
+            position: absolute;
+            top: 1rem;
+            right: -2rem;
+            background: #e67e22;
+            color: white;
+            padding: 0.5rem 2.5rem;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+        }
+
+        .package-card h3 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            color: #e67e22;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .price span {
+            font-size: 1rem;
+            color: #999;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* معرض الصور */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(44, 62, 80, 0.9);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        /* نموذج الاتصال */
+        .contact-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-info strong {
+            color: #e67e22;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        body.dark-mode .form-group label {
+            color: #f0f0f0;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        body.dark-mode .form-group input,
+        body.dark-mode .form-group textarea,
+        body.dark-mode .form-group select {
+            background-color: #3d3d3d;
+            color: #f0f0f0;
+            border-color: #555;
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #e67e22;
+        }
+
+        /* صفحة تفاصيل الخدمة */
+        .service-details {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+
+        .service-details img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .service-details h2 {
+            color: #2c3e50;
+            margin: 1.5rem 0 1rem;
+        }
+
+        body.dark-mode .service-details h2 {
+            color: #e67e22;
+        }
+
+        .service-details ul {
+            margin: 1rem 0;
+            padding-right: 2rem;
+        }
+
+        .service-details li {
+            margin: 0.5rem 0;
+        }
+
+        /* Lightbox للصور */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+        }
+        
+        .close-lightbox {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* الصفحات */
+        .page {
+            display: none;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* تصميم متجاوب للجوال */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+                width: 100%;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                background-color: #2c3e50;
+                flex-direction: column;
+                padding: 1rem 0;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 0;
+                text-align: center;
+                padding: 0.5rem 0;
+            }
+
+            .nav-controls {
+                margin-right: auto;
+                margin-left: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .package-card.featured {
+                transform: scale(1);
+            }
+
+            .contact-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🐕</span>
+            <a href="#" onclick="showPage('home')">Loving <span>Homes</span></a>
+        </div>
+        
+        <div class="nav-controls">
+            <!-- أزرار تكبير وتصغير الخط -->
+            <div class="font-controls">
+                <button class="control-btn" onclick="changeFontSize('small')" title="تصغير الخط">A-</button>
+                <button class="control-btn" onclick="changeFontSize('normal')" title="الخط العادي">A</button>
+                <button class="control-btn" onclick="changeFontSize('large')" title="تكبير الخط">A+</button>
+            </div>
+            
+            <!-- زر الوضع الليلي -->
+            <button class="control-btn" onclick="toggleDarkMode()" title="الوضع الليلي" id="darkModeBtn">🌙</button>
+        </div>
+
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+        <ul class="nav-links" id="nav-links">
+            <li><a onclick="showPage('home')">الرئيسية</a></li>
+            <li><a onclick="showPage('services')">الخدمات</a></li>
+            <li><a onclick="showPage('packages')">الباقات</a></li>
+            <li><a onclick="showPage('gallery')">معرض الصور</a></li>
+            <li><a onclick="showPage('contact')">اتصل بنا</a></li>
+        </ul>
+    </nav>
+
+    <!-- الصفحات -->
+    <main>
+        <!-- الصفحة الرئيسية -->
+        <section id="home" class="page active-page">
+            <div class="container">
+                <section class="hero">
+                    <h1>مرحباً بكم في Loving Homes</h1>
+                    <p>فندق فاخر للكلاب في هونج كونج - رعاية استثنائية لأصدقائك الأعزاء</p>
+                    <div class="hero-buttons">
+                        <a class="btn" onclick="showPage('services')">استكشف الخدمات</a>
+                        <a class="btn btn-secondary" onclick="showPage('contact')">اتصل بنا</a>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="page-title">تعريف عنا</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🏠</div>
+                            <h3>تفاصيل رعاية فاخرة</h3>
+                            <p>نقدم أعلى مستويات الرعاية لكلبك في بيئة فاخرة ومريحة.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🛡️</div>
+                            <h3>إقامة آمنة على مدار الساعة</h3>
+                            <p>مراقبة مستمرة وخدمات أمنية لضمان سلامة حيوانك الأليف.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🏆</div>
+                            <h3>تعرف على جميع الحزم</h3>
+                            <p>نقدم باقات متنوعة تناسب احتياجات كلبك وميزانيتك.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="page-title">لماذا اخترنا؟</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">⚕️</div>
+                            <h3>رعاية بيطرية 24 ساعة</h3>
+                            <p>فريق بيطري متاح على مدار الساعة لضمان صحة كلبك.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🌳</div>
+                            <h3>مراعي خارجية آمنة</h3>
+                            <p>مساحات خضراء واسعة للعب والمرح في الهواء الطلق.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">❄️</div>
+                            <h3>غرف مكيفة بتدفئة أرضية</h3>
+                            <p>غرف مجهزة بأحدث أنظمة التكييف والتدفئة الأرضية.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- صفحة الخدمات -->
+        <section id="services" class="page">
+            <div class="container">
+                <h1 class="page-title">خدماتنا المميزة</h1>
+
+                <div class="services-grid">
+                    <!-- خدمة صالون العناية -->
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="صالون العناية">
+                        <div class="service-info">
+                            <h3>صالون العناية</h3>
+                            <p>خدمات حلاقة وتنظيف وتجميل لكلبك بأعلى مستوى من الاحترافية</p>
+                            <a class="btn" onclick='showServiceDetails("grooming")'>اقرأ المزيد</a>
+                        </div>
+                    </div>
+
+                    <!-- خدمة الغرف المكيفة -->
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="غرف مكيفة">
+                        <div class="service-info">
+                            <h3>غرف مكيفة</h3>
+                            <p>غرف فاخرة مجهزة بأحدث أنظمة التدفئة الأرضية وتكييف الهواء</p>
+                            <a class="btn" onclick='showServiceDetails("rooms")'>اقرأ المزيد</a>
+                        </div>
+                    </div>
+
+                    <!-- خدمة النقل -->
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="خدمة النقل">
+                        <div class="service-info">
+                            <h3>خدمة النقل</h3>
+                            <p>خدمة توصيل آمنة ومريحة من وإلى المكان بسيارات مجهزة خصيصاً</p>
+                            <a class="btn" onclick='showServiceDetails("transport")'>اقرأ المزيد</a>
+                        </div>
+                    </div>
+
+                    <!-- المراعي الخارجية -->
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="المراعي الخارجية">
+                        <div class="service-info">
+                            <h3>المراعي الخارجية</h3>
+                            <p>مساحات خضراء واسعة وآمنة للعب والمرح في الهواء الطلق</p>
+                            <a class="btn" onclick='showServiceDetails("outdoor")'>اقرأ المزيد</a>
+                        </div>
+                    </div>
+
+                    <!-- الرعاية البيطرية -->
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346c1be2c6e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="رعاية بيطرية">
+                        <div class="service-info">
+                            <h3>رعاية بيطرية 24 ساعة</h3>
+                            <p>فريق بيطري متخصص متاح على مدار الساعة لرعاية صحة كلبك</p>
+                            <a class="btn" onclick='showServiceDetails("veterinary")'>اقرأ المزيد</a>
+                        </div>
+                    </div>
+
+                    <!-- التدريب والسلوك -->
+                    <div class="service-card">
+                        <img src="https://images.unsplash.com/photo-1553882809-a4f57e59501d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="التدريب">
+                        <div class="service-info">
+                            <h3>التدريب وتعديل السلوك</h3>
+                            <p>برامج تدريبية متخصصة مع مدربين محترفين</p>
+                            <a class="btn" onclick='showServiceDetails("training")'>اقرأ المزيد</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة تفاصيل الخدمة -->
+        <section id="service-details-page" class="page">
+            <div class="container">
+                <div class="service-details" id="service-details-content">
+                    <!-- المحتوى يتم تعبئته بواسطة JavaScript -->
+                </div>
+                <div style="text-align: center; margin: 2rem 0;">
+                    <a class="btn btn-secondary" onclick="showPage('services')">← العودة للخدمات</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة الباقات -->
+        <section id="packages" class="page">
+            <div class="container">
+                <h1 class="page-title">باقات الإقامة</h1>
+
+                <div class="packages-grid">
+                    <!-- الحزمة المميزة -->
+                    <div class="package-card featured">
+                        <div class="package-badge">الأكثر طلباً</div>
+                        <h3>الباقة المميزة</h3>
+                        <div class="price">350 <span>ريال/يوم</span></div>
+                        <ul class="features-list">
+                            <li>✓ المشي 4 مرات يومياً</li>
+                            <li>✓ 4 أنشطة ترفيهية يومية</li>
+                            <li>✓ مساحة عشب خاصة</li>
+                            <li>✓ تحديثات يومية بالصور والفيديو</li>
+                            <li>✓ مكافآت مخصصة يومياً</li>
+                            <li>✓ تقارير يومية عن الحالة</li>
+                            <li>✓ جلسة تدريب خاصة</li>
+                        </ul>
+                        <a class="btn" onclick="showPage('contact')">اختر هذه الباقة</a>
+                    </div>
+
+                    <!-- الحزمة الكلاسيكية -->
+                    <div class="package-card">
+                        <h3>الباقة الكلاسيكية</h3>
+                        <div class="price">250 <span>ريال/يوم</span></div>
+                        <ul class="features-list">
+                            <li>✓ المشي 3 مرات يومياً</li>
+                            <li>✓ 3 أنشطة ترفيهية يومية</li>
+                            <li>✓ حظيرة لعب داخلية</li>
+                            <li>✓ منطقة استرخاء خاصة</li>
+                            <li>✓ جلسة حلاقة وتنظيف</li>
+                            <li>✓ تحديثات يومية</li>
+                        </ul>
+                        <a class="btn" onclick="showPage('contact')">اختر هذه الباقة</a>
+                    </div>
+
+                    <!-- حزمة اليوم الواحد -->
+                    <div class="package-card">
+                        <h3>حزمة اليوم الواحد</h3>
+                        <div class="price">150 <span>ريال/يوم</span></div>
+                        <ul class="features-list">
+                            <li>✓ المشي مرتين يومياً</li>
+                            <li>✓ منطقة لعب خارجية</li>
+                            <li>✓ مسار الرشاقة</li>
+                            <li>✓ وقت لعب مخصص</li>
+                            <li>✓ وجبات صحية</li>
+                            <li>✓ نشاطات متنوعة</li>
+                        </ul>
+                        <a class="btn" onclick="showPage('contact')">اختر هذه الباقة</a>
+                    </div>
+                </div>
+
+                <!-- باقات مخصصة -->
+                <section style="text-align: center; margin: 4rem 0; padding: 3rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; color: white;">
+                    <h2 style="font-size: 2rem; margin-bottom: 1rem;">تبحث عن باقة مخصصة؟</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem;">نقدم باقات مخصصة للإقامات الطويلة أو للكلاب ذات المتطلبات الخاصة</p>
+                    <a class="btn" style="background-color: white; color: #764ba2;" onclick="showPage('contact')">اتصل بنا الآن</a>
+                </section>
+            </div>
+        </section>
+
+        <!-- صفحة معرض الصور -->
+        <section id="gallery" class="page">
+            <div class="container">
+                <h1 class="page-title">معرض الصور</h1>
+                <p style="text-align: center; margin-bottom: 2rem;">اضغط على أي صورة لتكبيرها</p>
+
+                <div class="gallery-grid">
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="الغرف الفاخرة">
+                        <div class="gallery-caption">الغرف الفاخرة</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1450778869180-41d0601e046e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="ملعب اللعب">
+                        <div class="gallery-caption">ملعب اللعب</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="ضيوفنا السعداء">
+                        <div class="gallery-caption">ضيوفنا السعداء</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="المراعي الخارجية">
+                        <div class="gallery-caption">المراعي الخارجية</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1583337130417-3346c1be2c6e?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346c1be2c6e?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="المناطق المائية">
+                        <div class="gallery-caption">المناطق المائية</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1553882809-a4f57e59501d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1553882809-a4f57e59501d?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="وقت اللعب">
+                        <div class="gallery-caption">وقت اللعب</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1517423568366-8b83523034fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1517423568366-8b83523034fd?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="الرفاهية والرعاية">
+                        <div class="gallery-caption">الرفاهية والرعاية</div>
+                    </div>
+                    <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1541364983171-a8ba01e16cfd?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80')">
+                        <img src="https://images.unsplash.com/photo-1541364983171-a8ba01e16cfd?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="الاسترخاء">
+                        <div class="gallery-caption">الاسترخاء</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة اتصل بنا -->
+        <section id="contact" class="page">
+            <div class="container">
+                <h1 class="page-title">اتصل بنا</h1>
+
+                <div class="contact-section">
+                    <div class="contact-info">
+                        <h2>معلومات الاتصال</h2>
+                        <p><strong>📍 العنوان:</strong> 123 شارع السعادة، هونج كونج</p>
+                        <p><strong>📞 الهاتف:</strong> +852 1234 5678</p>
+                        <p><strong>📱 واتساب:</strong> +852 8765 4321</p>
+                        <p><strong>✉️ البريد الإلكتروني:</strong> info@lovinghomes.hk</p>
+                        <p><strong>🕒 ساعات العمل:</strong> 24 ساعة، 7 أيام في الأسبوع</p>
+                        
+                        <h2 style="margin-top: 2rem;">تابعنا على</h2>
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <a href="#" style="color: #2c3e50; font-size: 2rem; text-decoration: none;">📘</a>
+                            <a href="#" style="color: #2c3e50; font-size: 2rem; text-decoration: none;">📸</a>
+                            <a href="#" style="color: #2c3e50; font-size: 2rem; text-decoration: none;">🐦</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h2>أرسل لنا رسالة</h2>
+                        <form id="contactForm" onsubmit="handleSubmit(event)">
+                            <div class="form-group">
+                                <label for="name">الاسم الكامل</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">البريد الإلكتروني</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">رقم الهاتف</label>
+                                <input type="tel" id="phone">
+                            </div>
+                            <div class="form-group">
+                                <label for="service">الخدمة المطلوبة</label>
+                                <select id="service">
+                                    <option value="">اختر خدمة</option>
+                                    <option value="grooming">صالون العناية</option>
+                                    <option value="rooms">الغرف الفاخرة</option>
+                                    <option value="transport">خدمة النقل</option>
+                                    <option value="veterinary">الرعاية البيطرية</option>
+                                    <option value="training">التدريب</option>
+                                    <option value="packages">الاستفسار عن الباقات</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">رسالتك</label>
+                                <textarea id="message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">إرسال الرسالة</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lightbox للصور -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <span class="close-lightbox" onclick="closeLightbox()">×</span>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; Loving Homes <span id="currentYear"></span></p>
+    </footer>
+
+    <script>
+        // بيانات الخدمات
+        const servicesData = {
+            grooming: {
+                title: "صالون العناية بالكلاب",
+                image: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80",
+                description: "نقدم في Loving Homes أفضل خدمات العناية بالكلاب باستخدام أحدث المعدات وأجود المنتجات.",
+                details: [
+                    "خدمة الاستحمام والشامبو الطبي",
+                    "قص وتصفيف الشعر حسب الطلب",
+                    "تنظيف الأذن وقص الأظافر",
+                    "العناية بالأسنان",
+                    "علاجات الترطيب للبشرة والفراء",
+                    "خدمات التجميل والعطور الخاصة"
+                ],
+                benefits: [
+                    "فريق متخصص من خبراء العناية بالكلاب",
+                    "منتجات طبيعية وآمنة 100%",
+                    "بيئة هادئة ومريحة لكلبك",
+                    "استشارات مجانية للعناية المنزلية"
+                ],
+                price: "تبدأ من 150 ريال"
+            },
+            rooms: {
+                title: "الغرف الفاخرة المكيفة",
+                image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80",
+                description: "غرف فاخرة مصممة خصيصاً لراحة كلبك وإقامته بسعادة.",
+                details: [
+                    "نظام تدفئة أرضية للشتاء",
+                    "تكييف مركزي للصيف",
+                    "أسرّة مريحة ووسائد فاخرة",
+                    "تلفزيون بشاشة مسطحة",
+                    "إضاءة طبيعية مع نوافذ كبيرة",
+                    "خدمة الغرف على مدار الساعة"
+                ],
+                benefits: [
+                    "مراقبة بالفيديو 24/7",
+                    "تهوية طبيعية ممتازة",
+                    "غرف عازلة للصوت",
+                    "تنظيف وتعقيم يومي"
+                ],
+                price: "تبدأ من 200 ريال لليلة"
+            },
+            transport: {
+                title: "خدمة النقل الخاصة",
+                image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80",
+                description: "خدمة نقل آمنة ومريحة لكلبك من وإلى الفندق.",
+                details: [
+                    "سيارات مجهزة خصيصاً لنقل الحيوانات",
+                    "تكييف وتدفئة حسب الحاجة",
+                    "أقفاص آمنة ومريحة",
+                    "سائقين مدربين للتعامل مع الحيوانات",
+                    "خدمة التوصيل للمطار",
+                    "تتبع الرحلة عبر التطبيق"
+                ],
+                benefits: [
+                    "خدمة 24 ساعة طوال أيام الأسبوع",
+                    "تأمين شامل على الرحلة",
+                    "ماء ومكافآت أثناء الرحلة",
+                    "تحديثات لحظية للمالك"
+                ],
+                price: "تبدأ من 80 ريال للرحلة"
+            },
+            outdoor: {
+                title: "المراعي الخارجية",
+                image: "https://images.unsplash.com/photo-1450778869180-41d0601e046e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80",
+                description: "مساحات خضراء واسعة للعب والمرح في الهواء الطلق.",
+                details: [
+                    "مراعي طبيعية مسيجة بالكامل",
+                    "مناطق لعب منفصلة حسب الحجم",
+                    "ألعاب تفاعلية وأنشطة متنوعة",
+                    "ممرات للجري والمشي",
+                    "مناطق مائية آمنة للسباحة",
+                    "أماكن مظللة للاسترخاء"
+                ],
+                benefits: [
+                    "إشراف مستمر من المشرفين",
+                    "التنظيف اليومي للمرافق",
+                    "نشاطات جماعية مع كلاب أخرى",
+                    "تصوير ومقاطع فيديو للكلب أثناء اللعب"
+                ],
+                price: "مشمولة في جميع الباقات"
+            },
+            veterinary: {
+                title: "الرعاية البيطرية 24 ساعة",
+                image: "https://images.unsplash.com/photo-1583337130417-3346c1be2c6e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80",
+                description: "فريق بيطري متخصص متاح على مدار الساعة لرعاية صحة كلبك.",
+                details: [
+                    "فحص يومي لجميع الكلاب",
+                    "عيادة بيطرية مجهزة بالكامل",
+                    "خدمات الطوارئ على مدار الساعة",
+                    "صيدلية بيطرية متكاملة",
+                    "برامج التطعيم والوقاية",
+                    "استشارات غذائية متخصصة"
+                ],
+                benefits: [
+                    "أطباء بيطريون ذوو خبرة",
+                    "أحدث الأجهزة الطبية",
+                    "التنسيق مع المستشفيات المتخصصة",
+                    "متابعة الحالات المزمنة"
+                ],
+                price: "مشمولة في الباقة المميزة"
+            },
+            training: {
+                title: "التدريب وتعديل السلوك",
+                image: "https://images.unsplash.com/photo-1553882809-a4f57e59501d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80",
+                description: "برامج تدريبية متخصصة مع مدربين محترفين.",
+                details: [
+                    "تدريب الطاعة الأساسية",
+                    "تعديل السلوك العدواني",
+                    "التدريب على الحمام",
+                    "فك القلق والخوف",
+                    "تدريب الحيل والحركات",
+                    "جلسات فردية وجماعية"
+                ],
+                benefits: [
+                    "مدربين معتمدين دولياً",
+                    "خطط تدريب مخصصة لكل كلب",
+                    "تقرير تقدم أسبوعي",
+                    "دعم واستشارات مستمرة للمالك"
+                ],
+                price: "تبدأ من 100 ريال للجلسة"
+            }
+        };
+
+        // قائمة الجوال
+        const menuToggle = document.getElementById('menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+
+        // إغلاق القائمة عند الضغط على أي رابط
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // إظهار وإخفاء الصفحات
+        function showPage(pageId) {
+            // إخفاء كل الصفحات
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active-page');
+            });
+            
+            // إظهار الصفحة المطلوبة
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.add('active-page');
+            }
+            
+            // تحديث الرابط النشط
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // تفعيل الرابط المناسب
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                if (link.textContent.includes('الرئيسية') && pageId === 'home') link.classList.add('active');
+                if (link.textContent.includes('الخدمات') && pageId === 'services') link.classList.add('active');
+                if (link.textContent.includes('الباقات') && pageId === 'packages') link.classList.add('active');
+                if (link.textContent.includes('معرض الصور') && pageId === 'gallery') link.classList.add('active');
+                if (link.textContent.includes('اتصل بنا') && pageId === 'contact') link.classList.add('active');
+            });
+
+            // تمرير لأعلى الصفحة
+            window.scrollTo(0, 0);
+        }
+
+        // إظهار تفاصيل الخدمة
+        function showServiceDetails(serviceId) {
+            if (servicesData[serviceId]) {
+                const service = servicesData[serviceId];
+                const container = document.getElementById('service-details-content');
+                
+                let detailsHTML = `
+                    <h1 class="page-title">${service.title}</h1>
+                    <img src="${service.image}" alt="${service.title}">
+                    <p style="font-size: 1.2rem; margin-bottom: 2rem;">${service.description}</p>
+                    
+                    <h2>ما نقدمه في هذه الخدمة:</h2>
+                    <ul>
+                `;
+                
+                service.details.forEach(item => {
+                    detailsHTML += `<li>✓ ${item}</li>`;
+                });
+                
+                detailsHTML += `</ul>
+                    
+                    <h2>المميزات:</h2>
+                    <ul>`;
+                
+                service.benefits.forEach(item => {
+                    detailsHTML += `<li>✓ ${item}</li>`;
+                });
+                
+                detailsHTML += `</ul>
+                    
+                    <div style="background-color: #f8f9fa; padding: 2rem; border-radius: 10px; margin-top: 2rem; text-align: center;">
+                        <h3>سعر الخدمة:</h3>
+                        <p style="font-size: 2rem; color: #e67e22; font-weight: bold;">${service.price}</p>
+                        <a class="btn" style="margin-top: 1rem;" onclick="showPage('contact')">احجز الآن</a>
+                    </div>
+                `;
+                
+                container.innerHTML = detailsHTML;
+                showPage('service-details-page');
+            }
+        }
+
+        // Lightbox للصور
+        function openLightbox(imgSrc) {
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // Close lightbox with ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        // نموذج الاتصال
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            if (name && email && message) {
+                alert('شكراً لتواصلك معنا! سنرد عليك في أقرب وقت.');
+                document.getElementById('contactForm').reset();
+            } else {
+                alert('الرجاء ملء جميع الحقول');
+            }
+        }
+
+        // إظهار السنة الحالية في الفوتر
+        const currentYear = new Date().getFullYear();
+        const footerYear = document.getElementById('currentYear');
+        if (footerYear) {
+            footerYear.textContent = currentYear;
+        }
+
+        // إظهار الصفحة الرئيسية عند التحميل
+        window.onload = function() {
+            showPage('home');
+        };
+
+        // ===== الميزات الجديدة =====
+
+        // 1. تكبير وتصغير الخط
+        function changeFontSize(size) {
+            const root = document.documentElement;
+            if (size === 'small') {
+                root.style.fontSize = '14px';
+            } else if (size === 'normal') {
+                root.style.fontSize = '16px';
+            } else if (size === 'large') {
+                root.style.fontSize = '18px';
+            }
+        }
+
+        // 2. الوضع الليلي
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const darkModeBtn = document.getElementById('darkModeBtn');
+            if (document.body.classList.contains('dark-mode')) {
+                darkModeBtn.textContent = '☀️';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                darkModeBtn.textContent = '🌙';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+
+        // التحقق من الوضع الليلي المخزن
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('darkModeBtn').textContent = '☀️';
+        }
+
+        // 3. إضافة الشعار (تمت إضافته في الـ HTML)
+    </script>
+</body>
+</html>
